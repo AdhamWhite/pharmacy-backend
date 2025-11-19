@@ -1,0 +1,11 @@
+{
+    "name": "PurchaseInvoice",
+    "alias": "purchaseinvoice",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\PurchaseInvoice\\Providers\\PurchaseInvoiceServiceProvider"
+    ],
+    "files": []
+}

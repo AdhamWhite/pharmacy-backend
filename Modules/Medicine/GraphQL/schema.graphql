@@ -1,0 +1,35 @@
+type Medicine {
+    id: ID!
+    name: String!
+    price: Float!
+    quantity: Int!
+}
+
+extend type Query {
+    medicines: [Medicine!]!
+        @all
+        @guard
+        @can(ability: "view medicines")
+
+    medicine(id: ID!): Medicine
+        @find
+        @guard
+        @can(ability: "view medicines")
+}
+
+extend type Mutation {
+    createMedicine(name: String!, price: Float!, quantity: Int!): Medicine
+        @create
+        @guard
+        @can(ability: "create medicines")
+
+    updateMedicine(id: ID!, name: String, price: Float, quantity: Int): Medicine
+        @update
+        @guard
+        @can(ability: "edit medicines")
+
+    deleteMedicine(id: ID!): Medicine
+        @delete
+        @guard
+        @can(ability: "delete medicines")
+}

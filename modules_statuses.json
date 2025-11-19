@@ -1,0 +1,11 @@
+{
+    "Unit": true,
+    "Medicine": true,
+    "Employee": true,
+    "Delivery": true,
+    "Stock": true,
+    "Inventory": true,
+    "Treasury": true,
+    "PurchaseInvoice": true,
+    "SalesInvoice": true
+}

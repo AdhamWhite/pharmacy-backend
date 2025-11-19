@@ -1,0 +1,50 @@
+type Employee {
+    id: ID!
+    name: String!
+    email: String!
+    phone: String!
+    position: String!
+    salary: Float!
+}
+
+extend type Query {
+    employees: [Employee!]!
+        @all
+        @guard
+        @can(ability: "view employees")
+
+    employee(id: ID!): Employee
+        @find
+        @guard
+        @can(ability: "view employees")
+}
+
+extend type Mutation {
+    createEmployee(
+        name: String!,
+        email: String!,
+        phone: String!,
+        position: String!,
+        salary: Float!
+    ): Employee
+        @create
+        @guard
+        @can(ability: "create employees")
+
+    updateEmployee(
+        id: ID!,
+        name: String,
+        email: String,
+        phone: String,
+        position: String,
+        salary: Float
+    ): Employee
+        @update
+        @guard
+        @can(ability: "edit employees")
+
+    deleteEmployee(id: ID!): Employee
+        @delete
+        @guard
+        @can(ability: "delete employees")
+}

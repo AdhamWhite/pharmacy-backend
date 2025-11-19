@@ -1,0 +1,33 @@
+type Unit {
+    id: ID!
+    name: String!
+}
+
+extend type Query {
+    units: [Unit!]!
+        @all
+        @guard
+        @can(ability: "view units")
+
+    unit(id: ID!): Unit
+        @find
+        @guard
+        @can(ability: "view units")
+}
+
+extend type Mutation {
+    createUnit(name: String!): Unit
+        @create
+        @guard
+        @can(ability: "create units")
+
+    updateUnit(id: ID!, name: String): Unit
+        @update
+        @guard
+        @can(ability: "edit units")
+
+    deleteUnit(id: ID!): Unit
+        @delete
+        @guard
+        @can(ability: "delete units")
+}

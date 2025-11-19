@@ -1,0 +1,47 @@
+type Delivery {
+    id: ID!
+    name: String!
+    phone: String!
+    address: String!
+    status: String!
+}
+
+extend type Query {
+    deliveries: [Delivery!]!
+        @all
+        @guard
+        @can(ability: "view deliveries")
+
+    delivery(id: ID!): Delivery
+        @find
+        @guard
+        @can(ability: "view deliveries")
+}
+
+extend type Mutation {
+    createDelivery(
+        name: String!,
+        phone: String!,
+        address: String!,
+        status: String!
+    ): Delivery
+        @create
+        @guard
+        @can(ability: "create deliveries")
+
+    updateDelivery(
+        id: ID!,
+        name: String,
+        phone: String,
+        address: String,
+        status: String
+    ): Delivery
+        @update
+        @guard
+        @can(ability: "edit deliveries")
+
+    deleteDelivery(id: ID!): Delivery
+        @delete
+        @guard
+        @can(ability: "delete deliveries")
+}

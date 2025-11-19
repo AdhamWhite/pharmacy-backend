@@ -1,0 +1,44 @@
+type Treasury {
+    id: ID!
+    name: String!
+    balance: Float!
+    description: String
+}
+
+extend type Query {
+    treasuries: [Treasury!]!
+        @all
+        @guard
+        @can(ability: "view treasury")
+
+    treasury(id: ID!): Treasury
+        @find
+        @guard
+        @can(ability: "view treasury")
+}
+
+extend type Mutation {
+    createTreasury(
+        name: String!,
+        balance: Float!,
+        description: String
+    ): Treasury
+        @create
+        @guard
+        @can(ability: "create treasury")
+
+    updateTreasury(
+        id: ID!,
+        name: String,
+        balance: Float,
+        description: String
+    ): Treasury
+        @update
+        @guard
+        @can(ability: "edit treasury")
+
+    deleteTreasury(id: ID!): Treasury
+        @delete
+        @guard
+        @can(ability: "delete treasury")
+}

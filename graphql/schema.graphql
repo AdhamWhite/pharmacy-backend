@@ -1,0 +1,26 @@
+scalar Date @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\Date")
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+#import ../Modules/Unit/graphql/schema.graphql
+#import ../Modules/Employee/graphql/schema.graphql
+#import ../Modules/Inventory/graphql/schema.graphql
+#import ../Modules/Medicine/graphql/schema.graphql
+#import ../Modules/Delivery/graphql/schema.graphql
+#import ../Modules/Stock/graphql/schema.graphql
+#import ../Modules/Treasury/graphql/schema.graphql
+#import ../Modules/PurchaseInvoice/graphql/schema.graphql
+#import ../Modules/SalesInvoice/graphql/schema.graphql
+extend type Mutation {
+    # Lighthouse will automatically look for App\GraphQL\Mutations\Login
+    login(email: String!, password: String!): String
+}
+type User {
+    id: ID!
+    name: String!
+    email: String!
+    # Add any other fields from your User model here
+}
+# This extends the root Query type to add new fields.
+extend type Query {
+    # The 'me' field returns a User type and requires a logged-in user (@auth).
+    me: User @auth
+}

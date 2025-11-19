@@ -1,0 +1,50 @@
+type SalesInvoice {
+    id: ID!
+    invoice_number: String!
+    customer_name: String!
+    amount: Float!
+    date: DateTime!
+    status: String!
+}
+
+extend type Query {
+    salesInvoices: [SalesInvoice!]!
+        @all
+        @guard
+        @can(ability: "view sales invoices")
+
+    salesInvoice(id: ID!): SalesInvoice
+        @find
+        @guard
+        @can(ability: "view sales invoices")
+}
+
+extend type Mutation {
+    createSalesInvoice(
+        invoice_number: String!,
+        customer_name: String!,
+        amount: Float!,
+        date: Date!,
+        status: String!
+    ): SalesInvoice
+        @create
+        @guard
+        @can(ability: "create sales invoices")
+
+    updateSalesInvoice(
+        id: ID!,
+        invoice_number: String,
+        customer_name: String,
+        amount: Float,
+        date: Date,
+        status: String
+    ): SalesInvoice
+        @update
+        @guard
+        @can(ability: "edit sales invoices")
+
+    deleteSalesInvoice(id: ID!): SalesInvoice
+        @delete
+        @guard
+        @can(ability: "delete sales invoices")
+}

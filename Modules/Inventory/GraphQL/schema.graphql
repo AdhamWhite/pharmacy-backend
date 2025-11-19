@@ -1,0 +1,47 @@
+type Inventory {
+    id: ID!
+    name: String!
+    quantity: Int!
+    unit_id: ID!
+    medicine_id: ID!
+}
+
+extend type Query {
+    inventories: [Inventory!]!
+        @all
+        @guard
+        @can(ability: "view inventory")
+
+    inventory(id: ID!): Inventory
+        @find
+        @guard
+        @can(ability: "view inventory")
+}
+
+extend type Mutation {
+    createInventory(
+        name: String!,
+        quantity: Int!,
+        unit_id: ID!,
+        medicine_id: ID!
+    ): Inventory
+        @create
+        @guard
+        @can(ability: "create inventory")
+
+    updateInventory(
+        id: ID!,
+        name: String,
+        quantity: Int,
+        unit_id: ID,
+        medicine_id: ID
+    ): Inventory
+        @update
+        @guard
+        @can(ability: "edit inventory")
+
+    deleteInventory(id: ID!): Inventory
+        @delete
+        @guard
+        @can(ability: "delete inventory")
+}

@@ -1,0 +1,11 @@
+{
+    "name": "SalesInvoice",
+    "alias": "salesinvoice",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SalesInvoice\\Providers\\SalesInvoiceServiceProvider"
+    ],
+    "files": []
+}

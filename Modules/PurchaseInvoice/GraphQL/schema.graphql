@@ -1,0 +1,50 @@
+type PurchaseInvoice {
+    id: ID!
+    invoice_number: String!
+    supplier_name: String!
+    amount: Float!
+    date: Date!
+    status: String!
+}
+
+extend type Query {
+    purchaseInvoices: [PurchaseInvoice!]!
+        @all
+        @guard
+        @can(ability: "view purchase invoices")
+
+    purchaseInvoice(id: ID!): PurchaseInvoice
+        @find
+        @guard
+        @can(ability: "view purchase invoices")
+}
+
+extend type Mutation {
+    createPurchaseInvoice(
+        invoice_number: String!,
+        supplier_name: String!,
+        amount: Float!,
+        date: Date!,
+        status: String!
+    ): PurchaseInvoice
+        @create
+        @guard
+        @can(ability: "create purchase invoices")
+
+    updatePurchaseInvoice(
+        id: ID!,
+        invoice_number: String,
+        supplier_name: String,
+        amount: Float,
+        date: Date,
+        status: String
+    ): PurchaseInvoice
+        @update
+        @guard
+        @can(ability: "edit purchase invoices")
+
+    deletePurchaseInvoice(id: ID!): PurchaseInvoice
+        @delete
+        @guard
+        @can(ability: "delete purchase invoices")
+}

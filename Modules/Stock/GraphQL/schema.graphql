@@ -1,0 +1,44 @@
+type Stock {
+    id: ID!
+    medicine_id: ID!
+    quantity: Int!
+    expiry_date: Date!
+}
+
+extend type Query {
+    stocks: [Stock!]!
+        @all
+        @guard
+        @can(ability: "view stock")
+
+    stock(id: ID!): Stock
+        @find
+        @guard
+        @can(ability: "view stock")
+}
+
+extend type Mutation {
+    createStock(
+        medicine_id: ID!,
+        quantity: Int!,
+        expiry_date: Date!
+    ): Stock
+        @create
+        @guard
+        @can(ability: "create stock")
+
+    updateStock(
+        id: ID!,
+        medicine_id: ID,
+        quantity: Int,
+        expiry_date: Date
+    ): Stock
+        @update
+        @guard
+        @can(ability: "edit stock")
+
+    deleteStock(id: ID!): Stock
+        @delete
+        @guard
+        @can(ability: "delete stock")
+}
